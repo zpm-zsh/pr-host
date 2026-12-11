@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-host",
+  "name": "Host",
+  "description": "user@host, shown only over SSH.",
+  "target": "segment",
+  "variable": "pr_host",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_HOST_FORMAT": {
+      "type": "string",
+      "default": "%n@%m",
+      "description": "Prompt format of the segment (prompt escapes such as %n and %m are expanded)."
+    }
+  },
+  "variants": [
+    {
+      "id": "ssh",
+      "description": "Over SSH: user@host in yellow.",
+      "when": {
+        "ssh": true
+      },
+      "sample": [
+        {
+          "text": "user@host",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Not an SSH session.",
+      "sample": []
+    }
+  ]
+}
